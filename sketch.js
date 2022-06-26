@@ -1,5 +1,4 @@
 let socket = io();
-
 let buttonX;
 let buttonY;
 let buttonRadius;
@@ -39,46 +38,43 @@ function init(){
   lineY      = height/2 + 100;
   
   handleX      = lineStartX;
-  handleRadius = 25;
+  handleRadius = 20;
 }
 
 function button(){
+  let up = 10;
   if(dist(mouseX,mouseY,buttonX,buttonY - buttonH) < buttonRadius){
     cursor(HAND);
+    up = 7;
     if(mouseIsPressed){
-      buttonH = lerp(buttonH,2,0.5);
-    }
-    else{
-      buttonH = lerp(buttonH,7,0.5);
+      up = 2;
     }
   }
-  else {
-    buttonH = lerp(buttonH,10,0.5);
-  }
+  
+  buttonH = lerp(buttonH,up,0.5);
   
   noStroke();
   fill(200);
   ellipse(buttonX,buttonY,buttonRadius*2,buttonRadius*2);
   
-  fill(255);
-  ellipse(buttonX,buttonY - buttonH,buttonRadius*2,buttonRadius*2);
   fill(240);
+  ellipse(buttonX,buttonY - buttonH,buttonRadius*2,buttonRadius*2);
+  fill(255);
   ellipse(buttonX,buttonY - buttonH,buttonRadius*2-15,buttonRadius*2-15);
 }
 
 function slider(){
+  
+  let up = 20;
   if(dist(mouseX,mouseY,handleX,lineY) < handleRadius){
     cursor(HAND);
+    up = 22;
     if(mouseIsPressed){
-      handleRadius = lerp(handleRadius,25,0.5);
-    }
-    else{
-      handleRadius = lerp(handleRadius,27,0.5);
+      up = 25;
     }
   }
-  else {
-    handleRadius = lerp(handleRadius,25,0.5);
-  }
+  
+  handleRadius = lerp(handleRadius,up,0.5);
   
   stroke(255);
   strokeWeight(10);
@@ -96,9 +92,8 @@ function mousePressed(){
      && mouseX < lineEndX
     && mouseY > lineY - handleRadius
     && mouseY < lineY + handleRadius){
-    
+
     handleX = mouseX;
-    
     let v2 = map(mouseX,lineStartX,lineEndX,0,1);
     socket.emit("value", [0, v2]);
   }
@@ -114,10 +109,8 @@ function mouseDragged(){
      && mouseX < lineEndX
     && mouseY > lineY - handleRadius
     && mouseY < lineY + handleRadius){
-    
     handleX = mouseX;
     let v2 = map(mouseX,lineStartX,lineEndX,0,1);
     socket.emit("value", [0, v2]);
   }
 }
-

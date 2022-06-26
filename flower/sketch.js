@@ -5,9 +5,10 @@ let h = 0;
 let targetH = 0;
 
 function setup() {
-  createCanvas(400, 400);
-  
-  cursor(HAND);
+  createCanvas(windowWidth, windowHeight);
+}
+function resizedCanvas() {
+  resizeCanvas(windowWidth, windowHeight);
 }
 
 function draw() {
@@ -22,7 +23,7 @@ function draw() {
   background(220);
   
   
-  flower(200,300);
+  flower(width*0.5,height*0.5+100);
 }
 
 function flower(x,y){
