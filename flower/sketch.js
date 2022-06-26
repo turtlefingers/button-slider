@@ -76,4 +76,10 @@ function receiveValue(value){
       targetH = 0;
     }
   }
+  
+  v2 = value[1];
+  if(v2){
+    targetH = map(v2,0,1,0,200);
+    
+  }
 }
